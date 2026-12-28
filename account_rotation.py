@@ -5,6 +5,23 @@ import tempfile
 ACCOUNT_COUNT = 3
 
 
+def load_accounts(environ):
+    """Return all configured accounts as (number, username, password)."""
+    accounts = []
+    missing = []
+    for number in range(1, ACCOUNT_COUNT + 1):
+        username = environ.get(f"SITE_USERNAME_{number}", "").strip()
+        password = environ.get(f"SITE_PASSWORD_{number}", "")
+        if not username:
+            missing.append(f"SITE_USERNAME_{number}")
+        if not password:
+            missing.append(f"SITE_PASSWORD_{number}")
+        accounts.append((number, username, password))
+    if missing:
+        raise ValueError("Missing required secrets: " + ", ".join(missing))
+    return accounts
+
+
 def select_rotating_account(environ, state_dir):
     """Select one configured account and persist the next account number.
 
