@@ -8,7 +8,7 @@
 - الحساب 2: `SITE_USERNAME_2` و`SITE_PASSWORD_2`
 - الحساب 3: `SITE_USERNAME_3` و`SITE_PASSWORD_3`
 
-تشغيل رئيسي يدوي: Actions > Naser Views > Run workflow.
+التشغيل الرئيسي يتم دوريًا من Supabase، ويمكن تشغيله يدويًا من Actions > Naser Views Standalone > Run workflow.
 إعادة محاولة رابط محدد: Actions > Naser Views - Manual Link Retry > Run workflow.
 
 ## كيف يعمل
@@ -18,4 +18,4 @@
 - الإعادة اليدوية تنفذ الرابط المحدد مرة واحدة بحساب بالتناوب.
 
 ## تصفير الحالة
-احذف الملفات داخل مجلد `state/` مع الانتباه لإعادة الخصم (ما عدا `.gitkeep`) لبدء المعالجة من جديد.
+لحذف الحالة والبدء من جديد، احذف محتويات `state/` مع الانتباه إلى إعادة الخصم، ثم أبقِ `.gitkeep` فقط.
